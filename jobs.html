@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="jobStyle.css">
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Job Offers - BussApp Finder</title>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<div class="banner">
+    <div class="navbar">
+        <img src="logo1.png" class="logo1" onclick="window.location.href='about.html';">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobs.html" class="active">Job Offers</a></li>
+            <li><a href="services.html">Web Services & Trainings</a></li>
+            <li><a href="ai.html">SkillMatch AI</a></li>
+            <li><a href="recruits.html">Recruits</a></li>
+        </ul>
+    </div>
+</div>
+<hr>
+
+
+<div class="filter-bar">
+    <label>Category:</label>
+    <select id="categoryFilter">
+        <option value="All">All</option>
+        <option value="IT">IT</option>
+        <option value="Design">Design</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Customer Service">Customer Service</option>
+        <option value="Finance">Finance</option>
+        <option value="Admin">Admin</option>
+    </select>
+
+    <button class="filter-btn" onclick="filterJobs()">
+        <i class="fas fa-filter"></i> Apply
+    </button>
+</div>
+
+<!-- Jobs Section -->
+<div class="jobs-container">
+    <h1>Job Offers</h1>
+
+    <div class="jobs">
+
+        <div class="job" data-category="IT">
+            <img src="return.png" alt="">
+            <h2>NextWave Solutions</h2>
+            <h3 class="job-title">Frontend Developer</h3>
+            <div class="details">₱28k–38k<br>Dinalupihan, Bataan<br>HTML, CSS, JS</div>
+            <span class="employment">full-time</span>
+        </div>
+
+        <div class="job" data-category="IT">
+            <img src="return.png" alt="">
+            <h2>SkyGrid Systems</h2>
+            <h3 class="job-title">Cybersecurity Assistant</h3>
+            <div class="details">₱31k–43k<br>Orani, Bataan<br>Network Security</div>
+            <span class="employment">full-time</span>
+        </div>
+
+        <div class="job" data-category="IT">
+            <img src="return.png" alt="">
+            <h2>SoftDev Group</h2>
+            <h3 class="job-title">Junior Web Designer</h3>
+            <div class="details">₱26k–34k<br>Subic Bay<br>HTML/CSS</div>
+            <span class="employment">full-time</span>
+        </div>
+
+ 
+        <div class="job" data-category="Design">
+            <img src="return.png" alt="">
+            <h2>PixelForge Inc.</h2>
+            <h3 class="job-title">UI/UX Designer</h3>
+            <div class="details">₱27k–36k<br>Balanga<br>Portfolio Required</div>
+            <span class="employment">part-time</span>
+        </div>
+
+        <div class="job" data-category="Design">
+            <img src="return.png" alt="">
+            <h2>MediaPixel Studios</h2>
+            <h3 class="job-title">Video Editor</h3>
+            <div class="details">₱25k–38k<br>Balanga<br>Premiere Pro</div>
+            <span class="employment">part-time</span>
+        </div>
+
+
+        <div class="job" data-category="Marketing">
+            <img src="return.png" alt="">
+            <h2>BizWorks PH</h2>
+            <h3 class="job-title">Digital Marketing Assistant</h3>
+            <div class="details">₱24k–32k<br>Morong<br>FB/Tiktok Ads</div>
+            <span class="employment">full-time</span>
+        </div>
+
+
+        <div class="job" data-category="Customer Service">
+            <img src="return.png" alt="">
+            <h2>CallHub Center</h2>
+            <h3 class="job-title">Call Center Agent</h3>
+            <div class="details">₱20k–30k<br>Balanga<br>CSR Position</div>
+            <span class="employment">full-time</span>
+        </div>
+
+   
+        <div class="job" data-category="Finance">
+            <img src="return.png" alt="">
+            <h2>FinCore Bataan</h2>
+            <h3 class="job-title">Accounting Staff</h3>
+            <div class="details">₱23k–31k<br>Balanga City<br>Bookkeeping</div>
+            <span class="employment">full-time</span>
+        </div>
+
+        <div class="job" data-category="Admin">
+            <img src="return.png" alt="">
+            <h2>JR Logistics</h2>
+            <h3 class="job-title">Administrative Clerk</h3>
+            <div class="details">₱18k–25k<br>Balanga<br>Office Documentation</div>
+            <span class="employment">full-time</span>
+        </div>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <div class="footer-container">
+        <div class="row">
+            <div class="col">
+                <img src="logo1.png" class="logo">
+            </div>
+
+            <div class="col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function filterJobs() {
+    let selected = document.getElementById("categoryFilter").value;
+    let jobs = document.querySelectorAll(".job");
+
+    jobs.forEach(job => {
+        if (selected === "All" || job.dataset.category === selected) {
+            job.style.display = "block";
+        } else {
+            job.style.display = "none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>

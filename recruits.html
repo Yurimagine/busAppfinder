@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="jobStyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Recruits - BussApp Finder</title>
+</head>
+<body>
+
+<div class="banner">
+    <div class="navbar">
+        <img src="logo1.png" class="logo1" onclick="window.location.href='about.html';">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobs.html">Job Offers</a></li>
+            <li><a href="recruits.html" class="active">Recruits</a></li>
+            <li><a href="services.html">Web Services & Trainings</a></li>
+            <li><a href="ai.html">SkillMatch AI</a></li>
+        </ul>
+    </div>
+</div>
+<hr>
+
+<div class="filter-bar">
+    <label>Category:</label>
+    <select id="categoryFilter">
+        <option value="All">All</option>
+        <option value="IT">IT</option>
+        <option value="Design">Design</option>
+        <option value="Data">Data</option>
+    </select>
+    <button class="filter-btn" onclick="filterCandidates()">
+        <i class="fas fa-filter"></i> Apply
+    </button>
+</div>
+
+<div class="jobs-container">
+    <h1>Candidate Resumes</h1>
+
+    <div class="jobs">
+
+        <div class="job" data-category="IT">
+            <img src="return.png" alt="">
+            <h2>John Dela Cruz</h2>
+            <h3 class="job-title">Web Developer Resume</h3>
+            <div class="details">₱30k–40k<br>Hybrid<br>HTML, CSS, React</div>
+            <a href="#" class="details-btn">Contact</a>
+            <span class="employment">full-time</span>
+        </div>
+
+        <div class="job" data-category="Design">
+            <img src="return.png" alt="">
+            <h2>Maria Santos</h2>
+            <h3 class="job-title">Graphic Designer Resume</h3>
+            <div class="details">₱25k–35k<br>Photoshop, Illustrator</div>
+            <a href="#" class="details-btn">Contact</a>
+            <span class="employment">part-time</span>
+        </div>
+
+        <div class="job" data-category="Design">
+            <img src="return.png" alt="">
+            <h2>James Harold Santos</h2>
+            <h3 class="job-title">Graphic Designer Resume</h3>
+            <div class="details">₱35k–50k<br>Photoshop, Figma</div>
+            <a href="#" class="details-btn">Contact</a>
+            <span class="employment">part-time</span>
+        </div>
+
+        <div class="job" data-category="IT">
+            <img src="return.png" alt="">
+            <h2>Nischee Lopez</h2>
+            <h3 class="job-title">Front-End Developer</h3>
+            <div class="details">₱18k–28k<br>JS, React</div>
+            <a href="#" class="details-btn">Contact</a>
+            <span class="employment">full-time</span>
+        </div>
+
+        <div class="job" data-category="Design">
+            <img src="return.png" alt="">
+            <h2>Ana Reyes</h2>
+            <h3 class="job-title">UI/UX Designer</h3>
+            <div class="details">₱30k–40k<br>Figma, Adobe XD</div>
+            <a href="#" class="details-btn">Contact</a>
+            <span class="employment">part-time</span>
+        </div>
+
+        <div class="job" data-category="IT">
+            <img src="return.png" alt="">
+            <h2>Leo Navarro</h2>
+            <h3 class="job-title">Back-End Developer</h3>
+            <div class="details">₱35k–45k<br>PHP, MySQL, Laravel</div>
+            <a href="#" class="details-btn">Contact</a>
+            <span class="employment">full-time</span>
+        </div>
+
+        <div class="job" data-category="Data">
+            <img src="return.png" alt="">
+            <h2>Janelle Cruz</h2>
+            <h3 class="job-title">Data Analyst</h3>
+            <div class="details">₱32k–42k<br>Python, SQL</div>
+            <a href="#" class="details-btn">Contact</a>
+            <span class="employment">full-time</span>
+        </div>
+
+    </div>
+</div>
+
+<br><br><hr><br><br>
+
+<div class="footer">
+    <div class="footer-container">
+        <div class="row">
+            <div class="col">
+                <img src="logo1.png" class="logo">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function filterCandidates() {
+    let selected = document.getElementById("categoryFilter").value;
+    let cards = document.querySelectorAll(".job");
+    cards.forEach(card => {
+        card.style.display = (selected === "All" || card.dataset.category === selected)
+            ? "block" : "none";
+    });
+}
+</script>
+
+</body>
+</html>

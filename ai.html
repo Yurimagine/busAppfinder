@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SkillMatch AI - BussApp Finder</title>
+
+<!-- reuse your jobStyle if available for consistent look -->
+<link rel="stylesheet" href="jobStyle.css">
+
+<!-- minimal page-specific styles -->
+<style>
+  .ai-page {
+    width: 90%;
+    max-width: 1000px;
+    margin: 50px auto;
+    color: white;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+  }
+
+  .ai-header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .skill-form {
+    background: rgba(3, 17, 20, 0.75);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+
+  .skills-grid label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.03);
+    cursor: pointer;
+  }
+
+  .controls {
+    margin-top: 18px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+
+  .btn {
+    padding:10px 14px;
+    border-radius:8px;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+  }
+
+  .btn-primary { background:#b2fcfb; color:black; }
+  .btn-ghost { background:transparent; color:white; border:1px solid #b2fcfb; }
+
+  .results {
+    margin-top: 20px;
+  }
+
+  .match-card {
+    background: rgba(29, 65, 79, 0.9);
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+
+  .match-info {
+    max-width:75%;
+  }
+
+  .match-title { font-size:18px; font-weight:700; color:#b2fcfb; }
+  .match-meta { font-size:14px; color:#d5e8ef; margin-top:6px; }
+  .match-percent { font-size:20px; font-weight:800; color:#fff; background:#021118; padding:8px 12px; border-radius:8px; }
+
+  .missing {
+    margin-top:8px;
+    color:#ffcbcb;
+    font-size:13px;
+  }
+
+  .no-results {
+    text-align:center;
+    padding:18px;
+    background: rgba(0,0,0,0.25);
+    border-radius:8px;
+  }
+
+  @media screen and (max-width:700px){
+    .match-card { flex-direction:column; align-items:flex-start; gap:10px; }
+    .match-percent { align-self:flex-end; }
+  }
+</style>
+</head>
+<body>
+
+<!-- reuse your banner/navbar if desired -->
+<div class="banner">
+  <div class="navbar">
+    <img src="logo1.png" class="logo1" onclick="window.location.href='index.html';">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="jobs.html">Job Offers</a></li>
+      <li><a href="services.html">Web Services & Trainings</a></li>
+      <li><a class="active" href="ai.html">SkillMatch AI</a></li>
+      <li><a href="recruits.html">Recruits</a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="ai-page">
+
+  <div class="ai-header">
+    <h1>SkillMatch AI</h1>
+    <p>Pick your skills below and find the best job matches instantly.</p>
+  </div>
+
+  <div class="skill-form" role="form" aria-label="Skill selection form">
+    <h3>Select your skills</h3>
+
+    <div class="skills-grid" id="skillsGrid">
+      <!-- checkboxes rendered by JS for maintainability -->
+    </div>
+
+    <div class="controls">
+      <button id="matchBtn" class="btn btn-primary">Find Matches</button>
+      <button id="clearBtn" class="btn btn-ghost">Clear</button>
+      <label style="margin-left:auto;">
+        <input type="checkbox" id="showAll" /> Show all matches
+      </label>
+    </div>
+  </div>
+
+  <div class="results" id="results">
+    <p class="no-results">Choose skills above and click <strong>Find Matches</strong>.</p>
+  </div>
+
+</div>
+
+<!-- skillmatch engine -->
+<script src="skillmatch.js"></script>
+</body>
+</html>
